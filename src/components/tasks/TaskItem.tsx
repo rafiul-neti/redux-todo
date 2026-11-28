@@ -1,8 +1,8 @@
 import { formatDistanceToNow } from "date-fns";
 import { MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,21 +13,38 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { PriorityBadge } from "./PriorityBadge";
 import { cn } from "@/lib/utils";
+import {
+  type ITask,
+  STATUS_LABEL,
+  TASK_STATUS,
+  type TTaskStatus,
+} from "@/redux/features/tasks";
+import { deleteTask, updateStatus } from "@/redux/features/tasks/tasks.slice";
+import { useAppDispatch } from "@/redux/hooks";
+import { PriorityBadge } from "./PriorityBadge";
 
-const STATUS_DOT = {
+const STATUS_DOT: Record<TTaskStatus, string> = {
   pending: "bg-slate-400",
   "in-progress": "bg-blue-500",
   done: "bg-emerald-500",
 };
 
-export function TaskItem({ task, onEdit }) {
-  const handleStatusChange = (value: string) => {
-    console.log(value);
+interface IProps {
+  task: ITask;
+  onEdit: (id: string) => void;
+}
+
+export function TaskItem({ task, onEdit }: IProps) {
+  const dispatch = useAppDispatch();
+
+  const handleStatusChange = (value: TTaskStatus) => {
+    dispatch(updateStatus({ id: task.id, status: value }));
+    toast.success("Toast Status Updated.");
   };
 
   const handleDelete = () => {
+    dispatch(deleteTask({ id: task.id }));
     toast.warning("Task deleted", { description: task.title });
   };
 
@@ -39,11 +56,11 @@ export function TaskItem({ task, onEdit }) {
             aria-hidden
             className={cn(
               "inline-block h-2 w-2 rounded-full",
-              // STATUS_DOT[task.status],
+              STATUS_DOT[task.status],
             )}
           />
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            {/* {STATUS_LABEL[task.status]} */}
+            {STATUS_LABEL[task.status]}
           </span>
           <span className="text-xs text-muted-foreground">·</span>
           <span className="text-xs text-muted-foreground">
@@ -83,11 +100,11 @@ export function TaskItem({ task, onEdit }) {
             value={task.status}
             onValueChange={handleStatusChange}
           >
-            {/* {TASK_STATUSES.map((s) => (
+            {TASK_STATUS.map((s) => (
               <DropdownMenuRadioItem key={s} value={s}>
                 {STATUS_LABEL[s]}
               </DropdownMenuRadioItem>
-            ))} */}
+            ))}
           </DropdownMenuRadioGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => onEdit(task.id)}>

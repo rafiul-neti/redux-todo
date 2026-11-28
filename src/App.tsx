@@ -1,14 +1,14 @@
-import { useCallback, useState } from "react";
 import { PlusIcon } from "lucide-react";
+import { useCallback, useState } from "react";
+import { FiltersBar } from "@/components/filters/FiltersBar";
+import {
+  type DialogMode,
+  TaskFormDialog,
+} from "@/components/tasks/TaskFormDialog";
+import { TaskList } from "@/components/tasks/TaskList";
+import { TaskStats } from "@/components/tasks/TaskStats";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
-import { TaskList } from "@/components/tasks/TaskList";
-import {
-  TaskFormDialog,
-  type DialogMode,
-} from "@/components/tasks/TaskFormDialog";
-import { TaskStats } from "@/components/tasks/TaskStats";
-import { FiltersBar } from "@/components/filters/FiltersBar";
 
 interface DialogState {
   open: boolean;
@@ -65,7 +65,9 @@ function App() {
       <TaskFormDialog
         open={dialog.open}
         mode={dialog.mode}
-        editingId={dialog.editingId}
+        editingId={
+          dialog.mode === "edit" && dialog.editingId ? dialog.editingId : null
+        }
         onClose={closeDialog}
       />
       <Toaster richColors position="bottom-right" />
