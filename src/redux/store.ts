@@ -1,8 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { loggerMiddleware } from "./middlewares/logger.middleware";
 import { rootReducer } from "./rootReducer";
 
 export const store = configureStore({
   reducer: rootReducer,
+  middleware: (getDefaultMiddlewares) => {
+    // console.log(getDefaultMiddlewares());
+    return getDefaultMiddlewares().concat(loggerMiddleware);
+  },
   devTools: import.meta.env.VITE_NODE_ENV === "development",
 });
 
