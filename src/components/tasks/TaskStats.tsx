@@ -1,13 +1,15 @@
 import { Card } from "@/components/ui/card";
+import { selectTaskStatus } from "@/redux/features/tasks/tasks.selector";
+import { useAppSelector } from "@/redux/hooks";
 
 export function TaskStats() {
-  const stats = { byStatus: "", total: 0, byPriority: "" };
+  const stats = useAppSelector(selectTaskStatus);
 
   const items: Array<{ label: string; value: number; tone: string }> = [
     { label: "Total", value: stats.total, tone: "text-foreground" },
     {
       label: "Pending",
-      value: stats.byStatus["pending"],
+      value: stats.byStatus.pending,
       tone: "text-slate-600 dark:text-slate-300",
     },
     {
@@ -17,7 +19,7 @@ export function TaskStats() {
     },
     {
       label: "Done",
-      value: stats.byStatus["done"],
+      value: stats.byStatus.done,
       tone: "text-emerald-600 dark:text-emerald-300",
     },
     {

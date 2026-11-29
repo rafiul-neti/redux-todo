@@ -24,6 +24,9 @@ const filtersSlice = createSlice({
     changeSortMode: (state, action) => {
       state.sort = action.payload;
     },
+    clearFilter: () => {
+      return initialState;
+    },
   },
 });
 
@@ -31,7 +34,7 @@ export const {
   changePriorityFilter,
   changeQuery,
   changeSortMode,
-  changeStatusFilter,
+  changeStatusFilter, clearFilter
 } = filtersSlice.actions;
 
 export default filtersSlice.reducer;

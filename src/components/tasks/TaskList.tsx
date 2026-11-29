@@ -1,7 +1,7 @@
 import { ClipboardListIcon, FilterIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import {
-  selectAllTasks,
+  selectFilteredTasks,
   selectTotalCount,
 } from "@/redux/features/tasks/tasks.selector";
 import { useAppSelector } from "@/redux/hooks";
@@ -12,7 +12,7 @@ interface Iprops {
 }
 
 export function TaskList({ onEdit }: Iprops) {
-  const tasks = useAppSelector(selectAllTasks);
+  const tasks = useAppSelector(selectFilteredTasks);
   const total = useAppSelector(selectTotalCount);
   const isFiltering = false;
 
